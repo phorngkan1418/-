@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Explore our complete menu of burgers, stone-baked pizzas, rice bowls, crispy chicken, noodles, and refreshing drinks at សំបុកអាហារ." />
+  <title>Our Menu | សំបុកអាហារ</title>
+  <link rel="shortcut icon" href="./assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" aria-label="សំបុកអាហារ Home">
+        <span class="logo-icon"><i class="fa-solid fa-utensils"></i></span>
+        <span class="logo-text">សំបុក<span class="text-accent">អាហារ</span></span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="menu.html" class="nav-link active">Menu</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="orders.html" class="nav-link">My Orders</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="View Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-subtitle">Freshly Prepared Daily</span>
+        <h1 class="page-title">Explore Our Full Menu</h1>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Search & Sort Controls -->
+        <div class="menu-controls">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="menu-search" placeholder="Search food by name or description..."
+              aria-label="Search food" />
+            <button type="button" class="clear-input-btn hidden" id="clear-search-btn" aria-label="Clear search">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="sort-box">
+            <label for="menu-sort"><i class="fa-solid fa-arrow-up-wide-short"></i> Sort by:</label>
+            <select id="menu-sort">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Food Categories"></div>
+
+        <!-- Results Counter -->
+        <div class="results-bar">
+          <p class="results-text" id="results-count">Loading dishes...</p>
+        </div>
+
+        <!-- Menu Product Grid -->
+        <div class="food-grid" id="menu-grid"></div>
+
+        <!-- Empty Search/Filter State -->
+        <div class="empty-state hidden" id="menu-empty-state">
+          <div class="empty-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <h3>No Matching Dishes Found</h3>
+          <p>
+            We couldn't find any food matching your search or filter criteria.
+            Try another keyword or reset filters.
+          </p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">
+            <i class="fa-solid fa-rotate-left"></i> Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-utensils"></i></span>
+          <span class="logo-text">សំបុក<span class="text-accent">អាហារ</span></span>
+        </a>
+        <p class="footer-desc">
+          Delicious Food. Easy Ordering. Freshly prepared meals delivered fast
+          and hot straight to your home or office.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Full Menu</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Popular Menu</h4>
+        <ul class="footer-links">
+          <li><a href="menu.html?category=Burgers">Signature Burgers</a></li>
+          <li><a href="menu.html?category=Pizza">Artisan Pizza</a></li>
+          <li><a href="menu.html?category=Rice">Rice Bowls</a></li>
+          <li><a href="menu.html?category=Chicken">Crispy Chicken</a></li>
+          <li><a href="menu.html?category=Drinks">Cold Drinks</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact Us</h4>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-location-dot text-accent"></i> Street 271,
+            Toul Kork, Phnom Penh
+          </li>
+          <li>
+            <i class="fa-solid fa-phone text-accent"></i> +855 12 345 678
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope text-accent"></i>
+            hello@foodorder.com
+          </li>
+          <li>
+            <i class="fa-solid fa-clock text-accent"></i> Mon – Sun: 9:00 AM –
+            10:30 PM
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 សំបុកអាហារ Restaurant. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+
+</html>

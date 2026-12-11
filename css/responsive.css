@@ -1,0 +1,151 @@
+/* =========================================================
+   សំបុកអាហារ (FOODORDER) — RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ========================================================= */
+
+/* ==================== TABLET (<= 992px) ==================== */
+@media (max-width: 992px) {
+  .hero-grid,
+  .about-grid,
+  .offer-banner,
+  .details-grid,
+  .cart-layout,
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-floating-card {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .food-grid,
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-card {
+    position: static;
+  }
+}
+
+/* ==================== MOBILE (<= 768px) ==================== */
+@media (max-width: 768px) {
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .section-title,
+  .page-title {
+    font-size: 1.75rem;
+  }
+
+  .section-header-row,
+  .menu-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+  /* Mobile Hamburger Menu */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 74px;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.25rem;
+    display: none;
+  }
+
+  .nav-menu.open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hero {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+  }
+
+  .hero-image,
+  .details-image {
+    height: 290px;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .offer-banner,
+  .details-grid,
+  .success-card {
+    padding: 1.5rem;
+  }
+
+  .form-grid,
+  .payment-options,
+  .order-meta-grid,
+  .order-card-body {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item {
+    grid-template-columns: 72px 1fr auto;
+  }
+
+  .cart-item-subtotal {
+    grid-column: 2 / 3;
+    text-align: left;
+  }
+}
+
+/* ==================== SMALL MOBILE (<= 480px) ==================== */
+@media (max-width: 480px) {
+  .food-grid,
+  .features-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    gap: 1rem;
+  }
+
+  .hero-buttons .btn,
+  .details-actions .btn {
+    width: 100%;
+  }
+
+  .qr-demo-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}

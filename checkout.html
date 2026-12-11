@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Complete your delivery details and place your order at សំបុកអាហារ." />
+  <title>Checkout | សំបុកអាហារ</title>
+  <link rel="shortcut icon" href="./assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" aria-label="សំបុកអាហារ Home">
+        <span class="logo-icon"><i class="fa-solid fa-utensils"></i></span>
+        <span class="logo-text">សំបុក<span class="text-accent">អាហារ</span></span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="orders.html" class="nav-link">My Orders</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="View Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-subtitle">Almost There</span>
+        <h1 class="page-title">Checkout</h1>
+        <p class="page-subtitle">
+          Enter your delivery details and choose your preferred payment
+          method.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Empty Cart Prevention State -->
+        <div class="empty-state hidden" id="checkout-empty-state">
+          <div class="empty-icon">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <h2>Your Cart Is Empty</h2>
+          <p>You need at least one dish in your cart before checking out.</p>
+          <a href="menu.html" class="btn btn-primary">
+            <i class="fa-solid fa-utensils"></i> Browse Menu
+          </a>
+        </div>
+
+        <!-- Checkout Form + Order Summary -->
+        <div class="checkout-layout" id="checkout-layout">
+          <!-- Left: Customer Information & Payment Form -->
+          <form class="checkout-form-card" id="checkout-form" novalidate>
+            <h2 class="form-section-title">
+              <i class="fa-solid fa-user text-accent"></i> Customer
+              Information
+            </h2>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="full-name">Full Name <span class="required">*</span></label>
+                <input type="text" id="full-name" name="fullName" placeholder="e.g. Sokha Chan" required />
+                <span class="error-msg" id="error-fullName"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone-number">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone-number" name="phoneNumber" placeholder="e.g. 012 345 678" required />
+                <span class="error-msg" id="error-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="email-address">Email Address
+                  <span class="optional">(Optional)</span></label>
+                <input type="email" id="email-address" name="emailAddress" placeholder="e.g. sokha@example.com" />
+                <span class="error-msg" id="error-email"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city" value="Phnom Penh" placeholder="e.g. Phnom Penh" required />
+                <span class="error-msg" id="error-city"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="delivery-address">Delivery Address <span class="required">*</span></label>
+              <input type="text" id="delivery-address" name="deliveryAddress"
+                placeholder="House number, Street, Sangkat / District" required />
+              <span class="error-msg" id="error-address"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="order-notes">Additional Notes
+                <span class="optional">(Optional)</span></label>
+              <textarea id="order-notes" name="orderNotes" rows="3"
+                placeholder="Delivery landmarks, spice level preference, or gate code..."></textarea>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <h2 class="form-section-title mt-lg">
+              <i class="fa-solid fa-wallet text-accent"></i> Payment Method
+            </h2>
+
+            <div class="payment-options">
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+                <div class="payment-card-content">
+                  <div class="payment-icon">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                  </div>
+                  <div>
+                    <strong>Cash on Delivery</strong>
+                    <p>
+                      Pay in cash when your hot meal arrives at your door.
+                    </p>
+                  </div>
+                </div>
+              </label>
+
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="Simulated QR Payment" />
+                <div class="payment-card-content">
+                  <div class="payment-icon">
+                    <i class="fa-solid fa-qrcode"></i>
+                  </div>
+                  <div>
+                    <strong>Simulated QR Payment</strong>
+                    <p>Demo QR scan preview for front-end testing only.</p>
+                  </div>
+                </div>
+              </label>
+            </div>
+            <span class="error-msg" id="error-paymentMethod"></span>
+
+            <!-- Simulated QR Box (Shown when Simulated QR Payment is selected) -->
+            <div class="qr-demo-box hidden" id="qr-demo-box">
+              <div class="qr-code-visual" aria-hidden="true">
+                <i class="fa-solid fa-qrcode"></i>
+              </div>
+              <div class="qr-demo-info">
+                <span class="demo-pill">Front-End Simulation Only</span>
+                <h4>Scan Demo Restaurant QR</h4>
+                <p>
+                  No real financial transaction occurs. Click
+                  <strong>Place Order</strong> below to simulate completing
+                  your QR payment.
+                </p>
+              </div>
+            </div>
+
+            <div class="demo-disclaimer">
+              <i class="fa-solid fa-circle-info"></i>
+              <span><strong>Demo Notice:</strong> This is a front-end portfolio
+                simulation. Do not enter real bank card credentials.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="place-order-btn">
+              <i class="fa-solid fa-circle-check"></i> Place Order
+            </button>
+          </form>
+
+          <!-- Right: Order Summary -->
+          <aside class="summary-card">
+            <h3>Order Summary</h3>
+            <div class="checkout-items-list" id="checkout-items-list"></div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Delivery Fee</span>
+                <span id="checkout-delivery">$1.50</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row summary-total">
+                <span>Final Total</span>
+                <span id="checkout-total">$0.00</span>
+              </div>
+            </div>
+
+            <a href="cart.html" class="btn btn-outline btn-block btn-sm mt-sm">
+              <i class="fa-solid fa-pen"></i> Edit Cart
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-utensils"></i></span>
+          <span class="logo-text">សំបុក<span class="text-accent">អាហារ</span></span>
+        </a>
+        <p class="footer-desc">
+          Delicious Food. Easy Ordering. Freshly prepared meals delivered fast
+          and hot straight to your home or office.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Full Menu</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="orders.html">My Orders</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Popular Menu</h4>
+        <ul class="footer-links">
+          <li><a href="menu.html?category=Burgers">Signature Burgers</a></li>
+          <li><a href="menu.html?category=Pizza">Artisan Pizza</a></li>
+          <li><a href="menu.html?category=Rice">Rice Bowls</a></li>
+          <li><a href="menu.html?category=Chicken">Crispy Chicken</a></li>
+          <li><a href="menu.html?category=Drinks">Cold Drinks</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact Us</h4>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-location-dot text-accent"></i> Street 271,
+            Toul Kork, Phnom Penh
+          </li>
+          <li>
+            <i class="fa-solid fa-phone text-accent"></i> +855 12 345 678
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope text-accent"></i>
+            hello@foodorder.com
+          </li>
+          <li>
+            <i class="fa-solid fa-clock text-accent"></i> Mon – Sun: 9:00 AM –
+            10:30 PM
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 សំបុកអាហារ Restaurant. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+
+</html>
