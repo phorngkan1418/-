@@ -1,8 +1,11 @@
-/* =========================================================
-   សំបុកអាហារ (FOODORDER) — RESPONSIVE BREAKPOINTS (Tablet & Mobile)
-   ========================================================= */
+/* Keep the food card actions comfortable at intermediate desktop widths. */
+@media (max-width: 1199px) {
+  .food-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
-/* ==================== TABLET (<= 992px) ==================== */
+/* Tablet */
 @media (max-width: 992px) {
   .hero-grid,
   .about-grid,
@@ -10,29 +13,28 @@
   .details-grid,
   .cart-layout,
   .checkout-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 2.5rem);
   }
 
   .hero-title {
-    font-size: 2.5rem;
+    font-size: clamp(1.9rem, 4.8vw, 2.75rem);
   }
 
   .hero-floating-card {
-    left: 16px;
-    bottom: 16px;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    max-width: calc(100% - 1.5rem);
   }
 
   .categories-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .food-grid,
-  .features-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .features-grid,
   .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .summary-card {
@@ -40,15 +42,38 @@
   }
 }
 
-/* ==================== MOBILE (<= 768px) ==================== */
+/* Phone */
 @media (max-width: 768px) {
+  :root {
+    --navbar-height: 64px;
+    --page-gutter: clamp(1rem, 4vw, 1.25rem);
+    --mobile-card-padding: clamp(0.875rem, 3.5vw, 1.5rem);
+  }
+
+  .container {
+    padding-inline: var(--page-gutter);
+  }
+
   .section {
-    padding: 3.25rem 0;
+    padding-block: clamp(2rem, 6vw, 3.25rem);
+  }
+
+  .page-banner,
+  .hero {
+    padding-block: clamp(2rem, 7vw, 3.5rem);
   }
 
   .section-title,
-  .page-title {
-    font-size: 1.75rem;
+  .page-title,
+  .details-title,
+  .offer-content h2,
+  .success-title {
+    font-size: clamp(1.55rem, 4.7vw, 2rem);
+  }
+
+  .section-header,
+  .section-header-row {
+    margin-bottom: 1.75rem;
   }
 
   .section-header-row,
@@ -57,95 +82,342 @@
     align-items: stretch;
   }
 
-  .search-box {
-    max-width: 100%;
+  .section-header-row .btn {
+    align-self: flex-start;
   }
 
-  /* Mobile Hamburger Menu */
+  .nav-actions {
+    gap: 0.65rem;
+  }
+
   .nav-toggle {
     display: flex;
   }
 
+  .nav-toggle[aria-expanded="true"] {
+    color: var(--accent-secondary);
+    border-color: var(--accent-primary);
+  }
+
   .nav-menu {
     position: absolute;
-    top: 74px;
-    left: 0;
-    width: 100%;
+    top: 100%;
+    inset-inline: 0;
+    padding: 0.5rem var(--page-gutter);
+    max-height: calc(100vh - var(--navbar-height));
+    max-height: calc(100dvh - var(--navbar-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background-color: var(--bg-secondary);
     border-bottom: 1px solid var(--border-color);
-    padding: 1.25rem;
-    display: none;
+    box-shadow: var(--shadow-sm);
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-0.4rem);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
   }
 
   .nav-menu.open {
-    display: block;
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .nav-list {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    align-items: stretch;
+    gap: 0.25rem;
   }
 
-  .hero {
-    padding: 3rem 0 3.5rem;
+  .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sm);
   }
 
-  .hero-title {
-    font-size: 2.1rem;
+  .nav-link.active {
+    background-color: var(--bg-card);
+  }
+
+  .nav-link.active::after {
+    display: none;
+  }
+
+  .btn,
+  .nav-link,
+  .nav-toggle,
+  .cart-btn,
+  .qty-btn,
+  .icon-remove-btn,
+  .category-tab,
+  .back-to-top {
+    min-height: 44px;
+  }
+
+  .nav-toggle,
+  .cart-btn,
+  .qty-btn,
+  .icon-remove-btn,
+  .back-to-top {
+    min-width: 44px;
+  }
+
+  .hero-description,
+  .hero-buttons {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-buttons {
+    gap: 0.75rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    text-align: center;
+    padding-top: 1rem;
+  }
+
+  .stat-item strong {
+    font-size: clamp(1rem, 3.5vw, 1.25rem);
+  }
+
+  .stat-item span {
+    display: block;
+    line-height: 1.4;
+  }
+
+  .stat-divider {
+    display: none;
   }
 
   .hero-image,
-  .details-image {
-    height: 290px;
+  .details-image,
+  .offer-image,
+  .about-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 22rem;
+  }
+
+  .food-card-img-wrap {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    max-height: 17rem;
+  }
+
+  .categories-grid,
+  .food-grid,
+  .features-grid,
+  .footer-grid {
+    gap: 0.875rem;
   }
 
   .categories-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .category-card,
+  .food-card-body,
+  .feature-card,
   .offer-banner,
   .details-grid,
-  .success-card {
-    padding: 1.5rem;
+  .cart-items-panel,
+  .checkout-form-card,
+  .summary-card,
+  .order-card,
+  .success-card,
+  .receipt-box {
+    padding: var(--mobile-card-padding);
+  }
+
+  .food-card-footer,
+  .food-card-btns,
+  .details-badges,
+  .panel-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .search-box {
+    max-width: none;
+  }
+
+  .sort-box select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-box input,
+  .sort-box select,
+  .form-group input,
+  .form-group textarea {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .category-tabs,
+  .menu-controls,
+  .results-bar {
+    margin-bottom: 1rem;
+  }
+
+  .category-tab {
+    padding-inline: 0.875rem;
+  }
+
+  .cart-item {
+    grid-template-columns: 64px minmax(0, 1fr) fit-content(50%);
+    grid-template-areas:
+      "image info info"
+      "quantity quantity total";
+    gap: 0.625rem 0.5rem;
+    padding: 0.625rem;
+  }
+
+  .cart-item-img {
+    grid-area: image;
+    width: 64px;
+    height: 64px;
+  }
+
+  .cart-item-info {
+    grid-area: info;
+  }
+
+  .cart-item .qty-control {
+    grid-area: quantity;
+    justify-self: start;
+  }
+
+  .cart-item .qty-value {
+    min-width: 30px;
+  }
+
+  .cart-item-end {
+    grid-area: total;
+    gap: 0.25rem;
+  }
+
+  .cart-item-subtotal {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .form-grid,
   .payment-options,
   .order-meta-grid,
   .order-card-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
   }
 
-  .cart-item {
-    grid-template-columns: 72px 1fr auto;
+  .form-grid {
+    gap: 0;
   }
 
-  .cart-item-subtotal {
-    grid-column: 2 / 3;
-    text-align: left;
+  .summary-row {
+    gap: 0.75rem;
+  }
+
+  .footer-contact,
+  .toast {
+    overflow-wrap: anywhere;
+  }
+
+  .footer {
+    padding-top: 2rem;
+  }
+
+  .footer-grid {
+    row-gap: 1.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .toast-container {
+    inset-inline: var(--page-gutter);
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .toast {
+    animation-name: slideInMobileToast;
+  }
+
+  .back-to-top {
+    left: var(--page-gutter);
+    bottom: max(1rem, env(safe-area-inset-bottom));
   }
 }
 
-/* ==================== SMALL MOBILE (<= 480px) ==================== */
-@media (max-width: 480px) {
-  .food-grid,
-  .features-grid,
-  .footer-grid {
-    grid-template-columns: 1fr;
+@keyframes slideInMobileToast {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px), (max-height: 520px) {
+  .modal-card {
+    max-height: 100%;
+    padding: clamp(0.875rem, 3.5vw, 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
-  .hero-stats {
-    gap: 1rem;
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .modal-close-btn {
+    flex: 0 0 44px;
+    height: 44px;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 540px) {
+  .food-grid,
+  .features-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-buttons .btn,
-  .details-actions .btn {
+  .details-actions .btn,
+  .success-actions .btn {
     width: 100%;
   }
 
   .qr-demo-box {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav-menu {
+    transition: none;
+  }
+
+  .toast,
+  .success-icon-pulse {
+    animation: none;
   }
 }

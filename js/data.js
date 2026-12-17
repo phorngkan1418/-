@@ -632,3 +632,8 @@ const FOOD_ITEMS = [
     description: 'Slow-steeped coffee served chilled over ice.',
   },
 ];
+
+// The order server uses the same menu and prices as the browser.
+if (typeof module !== 'undefined') {
+  module.exports = FOOD_ITEMS;
+}

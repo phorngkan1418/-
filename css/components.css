@@ -13,7 +13,7 @@
 }
 
 .navbar-container {
-  height: 74px;
+  height: var(--navbar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;

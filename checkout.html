@@ -79,7 +79,8 @@
         <!-- Checkout Form + Order Summary -->
         <div class="checkout-layout" id="checkout-layout">
           <!-- Left: Customer Information & Payment Form -->
-          <form class="checkout-form-card" id="checkout-form" novalidate>
+          <!-- The order server sets the action. Static previews keep checkout local. -->
+          <form class="checkout-form-card" id="checkout-form" method="post" action="" novalidate>
             <h2 class="form-section-title">
               <i class="fa-solid fa-user text-accent"></i> Customer
               Information
@@ -88,13 +89,13 @@
             <div class="form-grid">
               <div class="form-group">
                 <label for="full-name">Full Name <span class="required">*</span></label>
-                <input type="text" id="full-name" name="fullName" placeholder="e.g. Sokha Chan" required />
+                <input type="text" id="full-name" name="fullName" maxlength="100" placeholder="e.g. Sokha Chan" required />
                 <span class="error-msg" id="error-fullName"></span>
               </div>
 
               <div class="form-group">
                 <label for="phone-number">Phone Number <span class="required">*</span></label>
-                <input type="tel" id="phone-number" name="phoneNumber" placeholder="e.g. 012 345 678" required />
+                <input type="tel" id="phone-number" name="phoneNumber" maxlength="32" placeholder="e.g. 012 345 678" required />
                 <span class="error-msg" id="error-phone"></span>
               </div>
             </div>
@@ -109,14 +110,14 @@
 
               <div class="form-group">
                 <label for="city">City <span class="required">*</span></label>
-                <input type="text" id="city" name="city" value="Phnom Penh" placeholder="e.g. Phnom Penh" required />
+                <input type="text" id="city" name="city" maxlength="100" value="Phnom Penh" placeholder="e.g. Phnom Penh" required />
                 <span class="error-msg" id="error-city"></span>
               </div>
             </div>
 
             <div class="form-group">
               <label for="delivery-address">Delivery Address <span class="required">*</span></label>
-              <input type="text" id="delivery-address" name="deliveryAddress"
+              <input type="text" id="delivery-address" name="deliveryAddress" maxlength="300"
                 placeholder="House number, Street, Sangkat / District" required />
               <span class="error-msg" id="error-address"></span>
             </div>
@@ -124,7 +125,7 @@
             <div class="form-group">
               <label for="order-notes">Additional Notes
                 <span class="optional">(Optional)</span></label>
-              <textarea id="order-notes" name="orderNotes" rows="3"
+              <textarea id="order-notes" name="orderNotes" rows="3" maxlength="500"
                 placeholder="Delivery landmarks, spice level preference, or gate code..."></textarea>
             </div>
 
@@ -183,13 +184,13 @@
 
             <div class="demo-disclaimer">
               <i class="fa-solid fa-circle-info"></i>
-              <span><strong>Demo Notice:</strong> This is a front-end portfolio
-                simulation. Do not enter real bank card credentials.</span>
+              <span id="checkout-notice">Demo orders are saved only in this browser.</span>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block btn-lg" id="place-order-btn">
               <i class="fa-solid fa-circle-check"></i> Place Order
             </button>
+            <p class="error-msg hidden" id="order-error" role="alert"></p>
           </form>
 
           <!-- Right: Order Summary -->

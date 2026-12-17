@@ -12,8 +12,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const deliveryEl = document.getElementById('checkout-delivery');
   const totalEl = document.getElementById('checkout-total');
   const qrDemoBox = document.getElementById('qr-demo-box');
+  const placeOrderButton = document.getElementById('place-order-btn');
+  const orderError = document.getElementById('order-error');
 
   if (!checkoutForm) return;
+
+  // GitHub Pages serves the storefront. The bot credentials stay on the order server.
+  const orderEndpoint = location.origin === 'https://phorngkan1418.github.io'
+    ? 'https://sambok-aha.moltenmeringue10.chatgpt.site/api/orders'
+    : checkoutForm.getAttribute('action');
+  if (orderEndpoint) {
+    document.getElementById('checkout-notice').textContent =
+      'Your order, phone number and delivery details will be sent to the restaurant via Telegram.';
+  }
 
   const cart = getCart();
 
@@ -135,16 +146,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function generateOrderId() {
     const year = new Date().getFullYear();
-    const randomNum = Math.floor(1000 + Math.random() * 9000);
-    return `FO-${year}-${randomNum}`;
+    const random = crypto.getRandomValues(new Uint32Array(1))[0];
+    return `FO-${year}-${random.toString(16).padStart(8, '0').toUpperCase()}`;
   }
 
-  checkoutForm.addEventListener('submit', (e) => {
+  async function sendOrder(order) {
+    const { fullName, phone, address, city, notes } = order.customer;
+    const response = await fetch(orderEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(12000),
+      body: JSON.stringify({
+        orderId: order.orderId,
+        customer: { fullName, phone, address, city, notes },
+        paymentMethod: order.paymentMethod,
+        items: order.items.map(({ id, quantity }) => ({ id, quantity })),
+        total: order.total
+      })
+    });
+    if (response.status === 400) {
+      return 'Please check your delivery details and review your cart before trying again.';
+    }
+    if (response.status === 409) {
+      return 'The restaurant already received this order with different details. Please contact them to make changes.';
+    }
+    if (!response.ok || !(await response.json()).ok) {
+      throw new Error('Order delivery was not confirmed');
+    }
+  }
+
+  // Reuse the ID on retries so a lost response does not create a second alert.
+  const orderId = generateOrderId();
+  checkoutForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (placeOrderButton.disabled) return;
+    orderError.classList.add('hidden');
 
     const currentCart = getCart();
     if (currentCart.length === 0) {
       showToast('Your cart is empty!', 'error');
+      return;
+    }
+
+    if (JSON.stringify(currentCart) !== JSON.stringify(cart)) {
+      showToast('Your cart changed. Refresh checkout to review the updated total.', 'error');
       return;
     }
 
@@ -163,7 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const newOrder = {
-      orderId: generateOrderId(),
+      orderId,
+      demo: !orderEndpoint,
       date: formattedDate,
       status: 'Pending',
       paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
@@ -181,12 +227,31 @@ document.addEventListener('DOMContentLoaded', () => {
       total: finalTotal
     };
 
+    if (orderEndpoint) {
+      const originalLabel = placeOrderButton.innerHTML;
+      placeOrderButton.disabled = true;
+      placeOrderButton.textContent = 'Sending order…';
+      let error;
+      try {
+        error = await sendOrder(newOrder);
+      } catch {
+        error = 'We could not confirm your order. Your cart is saved. Please try again.';
+      }
+      if (error) {
+        orderError.textContent = error;
+        orderError.classList.remove('hidden');
+        placeOrderButton.disabled = false;
+        placeOrderButton.innerHTML = originalLabel;
+        return;
+      }
+    }
+
     const orders = getOrders();
     orders.unshift(newOrder);
     saveOrders(orders);
     writeStorage(STORAGE_KEYS.LAST_ORDER, newOrder);
 
-    saveCart([]);
+    if (JSON.stringify(getCart()) === JSON.stringify(currentCart)) saveCart([]);
     window.location.href = 'success.html';
   });
 });

@@ -117,9 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
       qtyControl.appendChild(incBtn);
 
       const rightGroup = document.createElement('div');
-      rightGroup.style.display = 'flex';
-      rightGroup.style.alignItems = 'center';
-      rightGroup.style.gap = '0.75rem';
+      rightGroup.className = 'cart-item-end';
 
       const itemSubtotal = document.createElement('span');
       itemSubtotal.className = 'cart-item-subtotal';

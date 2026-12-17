@@ -216,6 +216,11 @@
       }
 
       successCard.classList.remove("hidden");
+      if (verifiedOrder.demo) {
+        successCard.querySelector(".success-title").textContent = "Demo Order Saved";
+        successCard.querySelector(".success-subtitle").textContent =
+          "This order was saved only in your browser. The restaurant did not receive it.";
+      }
 
       // Populate metadata safely using DOM APIs
       const metaGrid = document.getElementById("order-meta-grid");

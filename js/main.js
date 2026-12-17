@@ -126,16 +126,36 @@ function initMobileNavigation() {
   const navMenu = document.getElementById('nav-menu');
   if (!navToggle || !navMenu) return;
 
-  navToggle.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
+  navToggle.setAttribute('aria-controls', navMenu.id);
+
+  function setOpen(isOpen) {
+    navMenu.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  navToggle.addEventListener('click', () => {
+    setOpen(!navMenu.classList.contains('open'));
   });
 
   navMenu.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!navMenu.contains(event.target) && !navToggle.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+      setOpen(false);
+      navToggle.focus();
+    }
+  });
+
+  window.matchMedia('(max-width: 768px)').addEventListener('change', (event) => {
+    if (!event.matches) setOpen(false);
   });
 }
 
@@ -152,7 +172,7 @@ function initBackToTop() {
   });
 
   btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   });
 }
 

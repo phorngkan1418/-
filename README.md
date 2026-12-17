@@ -2,7 +2,11 @@
 
 **Tagline:** Delicious Food. Easy Ordering.
 
-A complete, responsive, dark-themed single-restaurant online food ordering website built purely with **HTML5**, **CSS3**, **Vanilla JavaScript (ES6+)**, and browser **LocalStorage**—with zero external frameworks or backend dependencies.
+The site uses HTML, CSS, JavaScript and browser LocalStorage.
+
+## GitHub Pages
+
+[Open the food ordering website](https://phorngkan1418.github.io/-/). GitHub Pages publishes the storefront from the root of `main`. Checkout on this domain sends orders to the hosted Telegram endpoint. Its credentials are stored as server secrets. Updates to the hosted order server are deployed separately.
 
 ---
 
@@ -22,12 +26,13 @@ food-order/
 │   ├── components.css  # Reusable Cards, Buttons, Modals, Badges & Toasts
 │   └── responsive.css  # Desktop, Tablet & Mobile Breakpoints
 ├── js/
-│   ├── data.js         # Food Categories & 14 Sample Menu Products
+│   ├── data.js         # Food categories and menu products
 │   ├── main.js         # Shared Navigation, LocalStorage Helpers & Toast System
 │   ├── menu.js         # Menu Filtering, Search & Sorting Logic
 │   ├── food-details.js # URL Query Parameter Lookup & Add Quantity
 │   ├── cart.js         # Cart Quantity Controls & Price Calculations
 │   ├── checkout.js     # Form Validation & Order Creation
+│   ├── server.js       # Node.js web server and Telegram order alerts
 │   └── orders.js       # Order History Rendering & One-Click Reorder
 ├── assets/
 │   ├── images/
@@ -37,12 +42,18 @@ food-order/
 
 ---
 
-## Setup Instructions
+## Telegram order alerts
 
-1. Extract `food-order.zip` onto your computer.
-2. Open the `food-order` folder in **Visual Studio Code**.
-3. Open `index.html` using the **Live Server** extension (or double-click `index.html` to open directly in Chrome, Edge, or Firefox).
-4. No `npm install`, database, or API keys are required.
+For local checkout with Telegram, use Node.js 22 or later. Run these commands from the folder containing `checkout.html`. The server uses built-in Node.js modules.
+
+1. Create a bot with `/newbot` in [@BotFather](https://t.me/BotFather). Open the new bot and send `/start` from the account that should receive orders.
+2. Open `.env` beside `checkout.html`. If it is missing, copy `.env.example` to `.env`. Paste the token after `TELEGRAM_BOT_TOKEN=`. Keep the file private.
+3. Run `node js/server.js --chats`. Copy the matching `TELEGRAM_CHAT_ID=...` line into `.env`. For a private staff group, add the bot and send `/start@YourBotUsername` in the group before running the command. The lookup uses recent bot messages. An existing webhook requires supplying the chat ID directly. [Telegram Bot API](https://core.telegram.org/bots/api#getupdates)
+4. Run `node js/server.js` and open [http://localhost:3000](http://localhost:3000). Restart the server after changing the settings. For a hosted site, run the server on your host and set the two variables in its environment.
+
+Both payment options send the order ID, customer name, phone, delivery address, notes, dishes, quantities, totals and payment method. The simulated QR option only demonstrates payment. Checkout waits for Telegram to accept the message before saving the receipt and clearing the cart. A failed send leaves the form and cart available for retry. The running server remembers successful order IDs for one hour to prevent repeated alerts on retry.
+
+Opening the HTML files directly or using Live Server runs a local demo. Orders stay in that browser. Keep `.env` outside any directory served by a generic static file server.
 
 ---
 
