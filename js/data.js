@@ -28,7 +28,7 @@ const FOOD_ITEMS = [
   },
   {
     id: 16,
-    name: '',
+    name: 'Burgers',
     category: 'Burgers',
     price: 8.90,
     rating: 4.8,
