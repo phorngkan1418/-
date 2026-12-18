@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: 'Order Date', value: order.date },
       { label: 'Customer', value: order.customer.fullName },
       { label: 'Phone', value: order.customer.phone },
-      { label: 'Delivery Address', value: `${order.customer.address}, ${order.customer.city}` },
+      { label: 'Delivery Address', value: deliveryAddress(order.customer) },
       { label: 'Payment Method', value: order.paymentMethod }
     ];
 
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lbl.textContent = f.label;
       const val = document.createElement('strong');
       val.className = 'meta-value';
-      val.textContent = f.value;
+      val.append(f.value);
       box.appendChild(lbl);
       box.appendChild(val);
       metaList.appendChild(box);

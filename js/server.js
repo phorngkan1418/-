@@ -76,8 +76,21 @@ function orderMessage({ orderId, customer, paymentMethod, items, total }) {
   const name = field(customer.fullName, 2, 100);
   const phone = field(customer.phone, 8, 32);
   if (!/^\d{8,15}$/.test(phone.replace(/[\s\-()+]/g, ''))) throw new Error('Invalid phone');
-  const address = field(customer.address, 5, 300);
-  const city = field(customer.city, 1, 100);
+  const pin = customer.pin;
+  let destination;
+  if (pin != null) {
+    if (!Number.isFinite(pin.latitude) || Math.abs(pin.latitude) > 90 ||
+        !Number.isFinite(pin.longitude) || Math.abs(pin.longitude) > 180) {
+      throw new Error('Invalid delivery pin');
+    }
+    const label = field(customer.address ?? '', 0, 80);
+    const point = `${pin.latitude.toFixed(6)},${pin.longitude.toFixed(6)}`;
+    destination = `${label || 'Map pin'}\nhttps://www.google.com/maps/search/?api=1&query=${point}`;
+  } else {
+    const address = field(customer.address, 5, 300);
+    const city = field(customer.city, 1, 100);
+    destination = `${address}, ${city}`;
+  }
   const notes = field(customer.notes ?? '', 0, 500);
 
   if (!Array.isArray(items) || !items.length || items.length > products.size) {
@@ -104,7 +117,7 @@ function orderMessage({ orderId, customer, paymentMethod, items, total }) {
     '',
     `Customer: ${name}`,
     `Phone: ${phone}`,
-    `Deliver to: ${address}, ${city}`,
+    `Deliver to: ${destination}`,
     ...(notes ? [`Notes: ${notes}`] : []),
     '',
     ...lines,

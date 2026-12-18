@@ -95,6 +95,24 @@ function saveOrders(orders) {
   writeStorage(STORAGE_KEYS.ORDERS, orders);
 }
 
+function deliveryMapUrl(pin) {
+  if (!Number.isFinite(pin?.latitude) || Math.abs(pin.latitude) > 90 ||
+      !Number.isFinite(pin.longitude) || Math.abs(pin.longitude) > 180) return '';
+  return `https://www.google.com/maps/search/?api=1&query=${pin.latitude},${pin.longitude}`;
+}
+
+function deliveryAddress(customer) {
+  const url = deliveryMapUrl(customer.pin);
+  if (!url) return [customer.address, customer.city].filter(Boolean).join(', ');
+  const link = document.createElement('a');
+  link.href = url;
+  link.className = 'delivery-map';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = `${customer.address || 'Map pin'} · View on Google Maps`;
+  return link;
+}
+
 /* ==================== TOAST NOTIFICATION ==================== */
 function showToast(message, type = 'success') {
   const container = document.getElementById('toast-container');

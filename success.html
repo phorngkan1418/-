@@ -231,7 +231,7 @@
         { label: "Payment Method", value: verifiedOrder.paymentMethod },
         {
           label: "Delivery Address",
-          value: `${verifiedOrder.customer.address}, ${verifiedOrder.customer.city}`,
+          value: deliveryAddress(verifiedOrder.customer),
         },
         { label: "Est. Delivery (Simulated)", value: "25 – 35 Minutes" },
       ];
@@ -248,7 +248,7 @@
         val.className = field.highlight
           ? "meta-value text-accent"
           : "meta-value";
-        val.textContent = field.value;
+        val.append(field.value);
 
         box.appendChild(lbl);
         box.appendChild(val);

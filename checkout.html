@@ -100,27 +100,51 @@
               </div>
             </div>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="email-address">Email Address
-                  <span class="optional">(Optional)</span></label>
-                <input type="email" id="email-address" name="emailAddress" placeholder="e.g. sokha@example.com" />
-                <span class="error-msg" id="error-email"></span>
-              </div>
-
-              <div class="form-group">
-                <label for="city">City <span class="required">*</span></label>
-                <input type="text" id="city" name="city" maxlength="100" value="Phnom Penh" placeholder="e.g. Phnom Penh" required />
-                <span class="error-msg" id="error-city"></span>
-              </div>
-            </div>
-
             <div class="form-group">
-              <label for="delivery-address">Delivery Address <span class="required">*</span></label>
-              <input type="text" id="delivery-address" name="deliveryAddress" maxlength="300"
-                placeholder="House number, Street, Sangkat / District" required />
-              <span class="error-msg" id="error-address"></span>
+              <label for="email-address">Email Address
+                <span class="optional">(Optional)</span></label>
+              <input type="email" id="email-address" name="emailAddress" placeholder="e.g. sokha@example.com" />
+              <span class="error-msg" id="error-email"></span>
             </div>
+
+            <fieldset class="delivery-location" id="delivery-location">
+              <legend><i class="fa-solid fa-location-dot text-accent" aria-hidden="true"></i> Delivery location</legend>
+              <div class="location-actions">
+                <button type="button" class="location-action" id="use-location" aria-pressed="false">
+                  <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Use current location
+                </button>
+                <button type="button" class="location-action" id="new-location" aria-pressed="true">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i> Add new location
+                </button>
+              </div>
+              <p id="location-status" role="status" class="location-hint"></p>
+              <div id="manual-location" class="form-grid">
+                <div class="form-group">
+                  <label for="delivery-address">Delivery Address <span class="required">*</span></label>
+                  <input type="text" id="delivery-address" name="deliveryAddress" maxlength="300"
+                    placeholder="House, street, district" autocomplete="street-address" required />
+                  <span class="error-msg" id="error-address"></span>
+                </div>
+                <div class="form-group">
+                  <label for="city">City <span class="required">*</span></label>
+                  <input type="text" id="city" name="city" maxlength="100" value="Phnom Penh"
+                    autocomplete="address-level2" required />
+                  <span class="error-msg" id="error-city"></span>
+                </div>
+              </div>
+              <div class="hidden" id="current-pin">
+                <a class="delivery-map" id="pin-map" target="_blank" rel="noopener noreferrer"></a>
+                <div class="form-group">
+                  <label for="pin-name">Location name <span class="optional">(Optional)</span></label>
+                  <input type="text" id="pin-name" maxlength="80" placeholder="e.g. Home, work or campus" />
+                </div>
+              </div>
+              <div id="previous-locations" class="hidden">
+                <h3>Previous locations</h3>
+                <div class="location-list" id="location-list"></div>
+              </div>
+              <p class="location-hint">Your location is saved in this browser after you order.</p>
+            </fieldset>
 
             <div class="form-group">
               <label for="order-notes">Additional Notes

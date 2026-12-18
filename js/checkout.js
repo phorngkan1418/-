@@ -79,14 +79,137 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const locationGroup = document.getElementById('delivery-location');
+  const currentButton = document.getElementById('use-location');
+  const newButton = document.getElementById('new-location');
+  const manualFields = document.getElementById('manual-location');
+  const addressInput = document.getElementById('delivery-address');
+  const cityInput = document.getElementById('city');
+  const currentPin = document.getElementById('current-pin');
+  const pinName = document.getElementById('pin-name');
+  const pinMap = document.getElementById('pin-map');
+  const locationStatus = document.getElementById('location-status');
+  const locationList = document.getElementById('location-list');
+  let selectedLocation = null;
+  let locationRequest = 0;
+
+  function selectLocation(location, radio = null, locating = false) {
+    // A GPS result may arrive after the customer has chosen another address.
+    locationRequest++;
+    selectedLocation = location;
+    const usingGPS = Boolean(location?.pin && !radio);
+    const manual = !location && !locating;
+    locationStatus.textContent = '';
+    placeOrderButton.disabled = locating;
+    currentButton.disabled = locating;
+    currentButton.setAttribute('aria-pressed', String(locating || usingGPS));
+    newButton.setAttribute('aria-pressed', String(manual));
+    manualFields.classList.toggle('hidden', !manual);
+    addressInput.disabled = !manual;
+    cityInput.disabled = !manual;
+    currentPin.classList.toggle('hidden', !usingGPS);
+    pinName.disabled = !usingGPS;
+    locationList.querySelectorAll('input').forEach(input => {
+      input.checked = input === radio;
+    });
+    setFieldError('city', cityInput, '');
+    setFieldError('address', addressInput, '');
+  }
+
+  function showPreviousLocations() {
+    const seen = new Set();
+    // Exclude sample customers created by the My Orders demo.
+    const samples = new Set(['FO-2026-1042', 'FO-2026-1038', 'FO-2026-1029', 'FO-2026-1015']);
+    for (const order of getOrders()) {
+      const customer = order?.customer;
+      if (!customer || samples.has(order.orderId)) continue;
+      const address = typeof customer.address === 'string' ? customer.address.trim() : '';
+      const city = typeof customer.city === 'string' ? customer.city.trim() : '';
+      const map = deliveryMapUrl(customer.pin);
+      if (!map && (customer.pin || address.length < 5 || address.length > 300 || !city || city.length > 100)) continue;
+      const key = map || JSON.stringify([address, city]).toLowerCase().replace(/\s+/g, ' ');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const location = map ? { address, city: '', pin: customer.pin } : { address, city };
+      const row = document.createElement('div');
+      row.className = 'location-option';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'previousLocation';
+      radio.id = `location-${seen.size}`;
+      const label = document.createElement('label');
+      label.htmlFor = radio.id;
+      label.textContent = address || 'Map pin';
+      const detail = document.createElement('small');
+      detail.textContent = map ? `${customer.pin.latitude}, ${customer.pin.longitude}` : city;
+      label.appendChild(detail);
+      row.append(radio, label);
+      if (map) {
+        const link = deliveryAddress(location);
+        link.textContent = 'Map';
+        link.setAttribute('aria-label', `View ${address || 'saved location'} on Google Maps`);
+        row.appendChild(link);
+      }
+      radio.addEventListener('change', () => selectLocation(location, radio));
+      row.addEventListener('click', event => {
+        if (event.target === row) radio.click();
+      });
+      locationList.appendChild(row);
+      if (seen.size === 1) selectLocation(location, radio);
+    }
+    document.getElementById('previous-locations').classList.toggle('hidden', !seen.size);
+  }
+
+  showPreviousLocations();
+
+  newButton.addEventListener('click', () => {
+    selectLocation(null);
+    addressInput.focus();
+  });
+
+  currentButton.addEventListener('click', () => {
+    selectLocation(null, null, true);
+    const request = locationRequest;
+    locationStatus.textContent = 'Finding your location…';
+
+    function failed(error) {
+      if (request !== locationRequest) return;
+      selectLocation(null);
+      locationStatus.textContent = error?.code === 1
+        ? 'Location access is blocked. Allow it in your browser or enter your address below.'
+        : 'Could not find your location. Try again or enter your address below.';
+    }
+
+    if (!navigator.geolocation) return failed();
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      if (request !== locationRequest) return;
+      const pin = {
+        latitude: Number(coords.latitude.toFixed(6)),
+        longitude: Number(coords.longitude.toFixed(6))
+      };
+      if (!deliveryMapUrl(pin)) return failed();
+      selectLocation({ pin });
+      pinName.value = '';
+      pinMap.href = deliveryMapUrl(pin);
+      pinMap.textContent = 'View pin on Google Maps';
+      locationStatus.textContent = `Estimated accuracy: ${Math.ceil(coords.accuracy)} m. Check the pin before ordering.`;
+    }, failed, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  });
+
+  function deliveryDetails() {
+    if (!selectedLocation) return { address: addressInput.value.trim(), city: cityInput.value.trim() };
+    if (!currentPin.classList.contains('hidden')) {
+      return { pin: selectedLocation.pin, address: pinName.value.trim(), city: '' };
+    }
+    return selectedLocation;
+  }
+
   function validateCheckoutForm() {
     let isValid = true;
 
     const fullNameInput = document.getElementById('full-name');
     const phoneInput = document.getElementById('phone-number');
     const emailInput = document.getElementById('email-address');
-    const cityInput = document.getElementById('city');
-    const addressInput = document.getElementById('delivery-address');
     const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked');
 
     const fullName = fullNameInput.value.trim();
@@ -120,14 +243,14 @@ document.addEventListener('DOMContentLoaded', () => {
       setFieldError('email', emailInput, '');
     }
 
-    if (!city) {
+    if (!selectedLocation && !city) {
       setFieldError('city', cityInput, 'Please enter your city.');
       isValid = false;
     } else {
       setFieldError('city', cityInput, '');
     }
 
-    if (address.length < 5) {
+    if (!selectedLocation && address.length < 5) {
       setFieldError('address', addressInput, 'Please enter a complete delivery street/house address.');
       isValid = false;
     } else {
@@ -151,14 +274,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function sendOrder(order) {
-    const { fullName, phone, address, city, notes } = order.customer;
+    const { fullName, phone, address, city, pin, notes } = order.customer;
     const response = await fetch(orderEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
         orderId: order.orderId,
-        customer: { fullName, phone, address, city, notes },
+        customer: { fullName, phone, address, city, pin, notes },
         paymentMethod: order.paymentMethod,
         items: order.items.map(({ id, quantity }) => ({ id, quantity })),
         total: order.total
@@ -217,8 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
         fullName: document.getElementById('full-name').value.trim(),
         phone: document.getElementById('phone-number').value.trim(),
         email: document.getElementById('email-address').value.trim(),
-        city: document.getElementById('city').value.trim(),
-        address: document.getElementById('delivery-address').value.trim(),
+        ...deliveryDetails(),
         notes: document.getElementById('order-notes').value.trim()
       },
       items: currentCart,
@@ -229,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (orderEndpoint) {
       const originalLabel = placeOrderButton.innerHTML;
+      locationGroup.disabled = true;
       placeOrderButton.disabled = true;
       placeOrderButton.textContent = 'Sending order…';
       let error;
@@ -241,6 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
         orderError.textContent = error;
         orderError.classList.remove('hidden');
         placeOrderButton.disabled = false;
+        locationGroup.disabled = false;
         placeOrderButton.innerHTML = originalLabel;
         return;
       }
