@@ -91,6 +91,14 @@ function getOrders() {
   return Array.isArray(orders) ? orders : [];
 }
 
+function isSampleOrder(order) {
+  return ['FO-2026-1042', 'FO-2026-1038', 'FO-2026-1029', 'FO-2026-1015'].includes(order.orderId);
+}
+
+function paymentDescription(method) {
+  return method === 'Simulated QR Payment' ? 'QR payment (unpaid)' : method;
+}
+
 function saveOrders(orders) {
   writeStorage(STORAGE_KEYS.ORDERS, orders);
 }

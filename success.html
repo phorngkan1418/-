@@ -80,7 +80,7 @@
               <span id="receipt-delivery">$1.50</span>
             </div>
             <div class="summary-row summary-total">
-              <span>Total Paid / Due</span>
+              <span>Order total</span>
               <span id="receipt-total">$0.00</span>
             </div>
           </div>
@@ -102,8 +102,7 @@
           </div>
           <h2>No Order Confirmation Found</h2>
           <p>
-            We could not find a completed order in your browser storage. Place
-            an order from the menu first.
+            Choose a dish from the menu to start your order.
           </p>
           <div class="success-actions">
             <a href="menu.html" class="btn btn-primary">Explore Menu</a>
@@ -210,16 +209,16 @@
         ? allOrders.find((o) => o.orderId === lastOrder.orderId)
         : null;
 
-      if (!verifiedOrder) {
+      if (!verifiedOrder || isSampleOrder(verifiedOrder)) {
         noOrderState.classList.remove("hidden");
         return;
       }
 
       successCard.classList.remove("hidden");
       if (verifiedOrder.demo) {
-        successCard.querySelector(".success-title").textContent = "Demo Order Saved";
+        successCard.querySelector(".success-title").textContent = "Order draft saved";
         successCard.querySelector(".success-subtitle").textContent =
-          "This order was saved only in your browser. The restaurant did not receive it.";
+          "This draft has not been sent to the restaurant.";
       }
 
       // Populate metadata safely using DOM APIs
@@ -228,12 +227,12 @@
         { label: "Order ID", value: verifiedOrder.orderId, highlight: true },
         { label: "Customer Name", value: verifiedOrder.customer.fullName },
         { label: "Order Date", value: verifiedOrder.date },
-        { label: "Payment Method", value: verifiedOrder.paymentMethod },
+        { label: "Payment Method", value: paymentDescription(verifiedOrder.paymentMethod) },
         {
           label: "Delivery Address",
           value: deliveryAddress(verifiedOrder.customer),
         },
-        { label: "Est. Delivery (Simulated)", value: "25 – 35 Minutes" },
+        { label: "Estimated delivery", value: "25 – 35 Minutes" },
       ];
 
       metaFields.forEach((field) => {

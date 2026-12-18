@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   info.appendChild(title);
   info.appendChild(price);
   info.appendChild(desc);
-  info.appendChild(ingBox);
+  if (ingList.childElementCount) info.appendChild(ingBox);
   info.appendChild(actions);
 
   grid.appendChild(img);

@@ -143,7 +143,6 @@
                 <h3>Previous locations</h3>
                 <div class="location-list" id="location-list"></div>
               </div>
-              <p class="location-hint">Your location is saved in this browser after you order.</p>
             </fieldset>
 
             <div class="form-group">
@@ -159,7 +158,7 @@
               <i class="fa-solid fa-wallet text-accent"></i> Payment Method
             </h2>
 
-            <div class="payment-options">
+            <div class="payment-options single-payment">
               <label class="payment-card">
                 <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
                 <div class="payment-card-content">
@@ -175,41 +174,8 @@
                 </div>
               </label>
 
-              <label class="payment-card">
-                <input type="radio" name="paymentMethod" value="Simulated QR Payment" />
-                <div class="payment-card-content">
-                  <div class="payment-icon">
-                    <i class="fa-solid fa-qrcode"></i>
-                  </div>
-                  <div>
-                    <strong>Simulated QR Payment</strong>
-                    <p>Demo QR scan preview for front-end testing only.</p>
-                  </div>
-                </div>
-              </label>
             </div>
             <span class="error-msg" id="error-paymentMethod"></span>
-
-            <!-- Simulated QR Box (Shown when Simulated QR Payment is selected) -->
-            <div class="qr-demo-box hidden" id="qr-demo-box">
-              <div class="qr-code-visual" aria-hidden="true">
-                <i class="fa-solid fa-qrcode"></i>
-              </div>
-              <div class="qr-demo-info">
-                <span class="demo-pill">Front-End Simulation Only</span>
-                <h4>Scan Demo Restaurant QR</h4>
-                <p>
-                  No real financial transaction occurs. Click
-                  <strong>Place Order</strong> below to simulate completing
-                  your QR payment.
-                </p>
-              </div>
-            </div>
-
-            <div class="demo-disclaimer">
-              <i class="fa-solid fa-circle-info"></i>
-              <span id="checkout-notice">Demo orders are saved only in this browser.</span>
-            </div>
 
             <button type="submit" class="btn btn-primary btn-block btn-lg" id="place-order-btn">
               <i class="fa-solid fa-circle-check"></i> Place Order

@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const subtotalEl = document.getElementById('checkout-subtotal');
   const deliveryEl = document.getElementById('checkout-delivery');
   const totalEl = document.getElementById('checkout-total');
-  const qrDemoBox = document.getElementById('qr-demo-box');
   const placeOrderButton = document.getElementById('place-order-btn');
   const orderError = document.getElementById('order-error');
 
@@ -21,10 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const orderEndpoint = location.origin === 'https://phorngkan1418.github.io'
     ? 'https://sambok-aha.moltenmeringue10.chatgpt.site/api/orders'
     : checkoutForm.getAttribute('action');
-  if (orderEndpoint) {
-    document.getElementById('checkout-notice').textContent =
-      'Your order, phone number and delivery details will be sent to the restaurant via Telegram.';
-  }
+  if (!orderEndpoint) placeOrderButton.textContent = 'Save order draft';
 
   const cart = getCart();
 
@@ -59,17 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
   subtotalEl.textContent = formatCurrency(subtotal);
   deliveryEl.textContent = formatCurrency(DELIVERY_FEE);
   totalEl.textContent = formatCurrency(finalTotal);
-
-  // Toggle Simulated QR Payment preview
-  document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
-    radio.addEventListener('change', (e) => {
-      if (e.target.value === 'Simulated QR Payment') {
-        qrDemoBox.classList.remove('hidden');
-      } else {
-        qrDemoBox.classList.add('hidden');
-      }
-    });
-  });
 
   function setFieldError(fieldName, inputEl, message) {
     const errorEl = document.getElementById(`error-${fieldName}`);
@@ -118,11 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showPreviousLocations() {
     const seen = new Set();
-    // Exclude sample customers created by the My Orders demo.
-    const samples = new Set(['FO-2026-1042', 'FO-2026-1038', 'FO-2026-1029', 'FO-2026-1015']);
     for (const order of getOrders()) {
       const customer = order?.customer;
-      if (!customer || samples.has(order.orderId)) continue;
+      if (!customer || isSampleOrder(order)) continue;
       const address = typeof customer.address === 'string' ? customer.address.trim() : '';
       const city = typeof customer.city === 'string' ? customer.city.trim() : '';
       const map = deliveryMapUrl(customer.pin);

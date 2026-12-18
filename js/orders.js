@@ -8,8 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const emptyState = document.getElementById('orders-empty-state');
   const toolbar = document.getElementById('orders-toolbar');
   const summaryText = document.getElementById('orders-summary-text');
-  const loadDemoBtn = document.getElementById('load-demo-orders-btn');
-  const emptyLoadDemoBtn = document.getElementById('empty-load-demo-btn');
 
   const modal = document.getElementById('order-details-modal');
   const modalTitle = document.getElementById('order-modal-title');
@@ -60,12 +58,12 @@ document.addEventListener('DOMContentLoaded', () => {
     metaList.className = 'order-meta-grid';
 
     const fields = [
-      { label: 'Status', value: order.status },
+      { label: 'Status', value: order.demo ? 'Draft' : order.status },
       { label: 'Order Date', value: order.date },
       { label: 'Customer', value: order.customer.fullName },
       { label: 'Phone', value: order.customer.phone },
       { label: 'Delivery Address', value: deliveryAddress(order.customer) },
-      { label: 'Payment Method', value: order.paymentMethod }
+      { label: 'Payment Method', value: paymentDescription(order.paymentMethod) }
     ];
 
     fields.forEach((f) => {
@@ -133,107 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.remove('hidden');
   }
 
-  function loadSimulatedSampleOrders() {
-    const existing = getOrders();
-    const sampleOrders = [
-      {
-        orderId: 'FO-2026-1042',
-        date: 'Dec 11, 2026, 11:45 AM',
-        status: 'Preparing',
-        paymentMethod: 'Simulated QR Payment',
-        customer: {
-          fullName: 'Dara Pich',
-          phone: '012 889 432',
-          email: 'dara@example.com',
-          city: 'Phnom Penh',
-          address: 'No. 45, Street 315, Boeung Kak 1',
-          notes: 'Please call when arriving at the lobby.'
-        },
-        items: [
-          { id: 1, name: 'Smoky Double Smash Burger', price: 8.50, image: FOOD_ITEMS[0].image, quantity: 2 },
-          { id: 12, name: 'Iced Passion Fruit Sparkling Soda', price: 2.75, image: FOOD_ITEMS[11].image, quantity: 2 }
-        ],
-        subtotal: 22.50,
-        deliveryFee: 1.50,
-        total: 24.00
-      },
-      {
-        orderId: 'FO-2026-1038',
-        date: 'Dec 10, 2026, 07:20 PM',
-        status: 'Completed',
-        paymentMethod: 'Cash on Delivery',
-        customer: {
-          fullName: 'Sokha Chan',
-          phone: '096 554 210',
-          email: '',
-          city: 'Phnom Penh',
-          address: 'House 18B, Street 2004, Sen Sok',
-          notes: ''
-        },
-        items: [
-          { id: 3, name: 'Pepperoni Volcano Pizza', price: 12.00, image: FOOD_ITEMS[2].image, quantity: 1 },
-          { id: 7, name: 'Crispy Honey Garlic Wings', price: 7.50, image: FOOD_ITEMS[6].image, quantity: 1 }
-        ],
-        subtotal: 19.50,
-        deliveryFee: 1.50,
-        total: 21.00
-      },
-      {
-        orderId: 'FO-2026-1029',
-        date: 'Dec 08, 2026, 01:15 PM',
-        status: 'Confirmed',
-        paymentMethod: 'Cash on Delivery',
-        customer: {
-          fullName: 'Bopha Meas',
-          phone: '077 321 998',
-          email: 'bopha@example.com',
-          city: 'Phnom Penh',
-          address: 'Apartment 4A, Street 63, BKK1',
-          notes: 'Extra Kampot pepper dip.'
-        },
-        items: [
-          { id: 5, name: 'Kampot Pepper Chicken Rice', price: 6.50, image: FOOD_ITEMS[4].image, quantity: 2 }
-        ],
-        subtotal: 13.00,
-        deliveryFee: 1.50,
-        total: 14.50
-      },
-      {
-        orderId: 'FO-2026-1015',
-        date: 'Dec 05, 2026, 06:00 PM',
-        status: 'Cancelled',
-        paymentMethod: 'Cash on Delivery',
-        customer: {
-          fullName: 'Vannak Keo',
-          phone: '015 771 209',
-          email: '',
-          city: 'Phnom Penh',
-          address: 'Street 1986, Phnom Penh Thmey',
-          notes: 'Cancelled due to schedule change.'
-        },
-        items: [
-          { id: 9, name: 'Wok-Charred Beef Chow Mein', price: 6.90, image: FOOD_ITEMS[8].image, quantity: 1 }
-        ],
-        subtotal: 6.90,
-        deliveryFee: 1.50,
-        total: 8.40
-      }
-    ];
-
-    const merged = [...existing];
-    sampleOrders.forEach((sample) => {
-      if (!merged.some((o) => o.orderId === sample.orderId)) {
-        merged.push(sample);
-      }
-    });
-
-    saveOrders(merged);
-    showToast('Simulated sample orders loaded!');
-    renderOrders();
-  }
-
   function renderOrders() {
-    const orders = getOrders();
+    const orders = getOrders().filter(order => !isSampleOrder(order));
     ordersList.innerHTML = '';
 
     if (orders.length === 0) {
@@ -267,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const statusBadge = document.createElement('span');
       statusBadge.className = `status-badge ${getStatusClass(order.status)}`;
-      statusBadge.textContent = order.status;
+      statusBadge.textContent = order.demo ? 'Draft' : order.status;
 
       top.appendChild(idGroup);
       top.appendChild(statusBadge);
@@ -290,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const payLbl = document.createElement('span');
       payLbl.textContent = 'Payment';
       const payVal = document.createElement('strong');
-      payVal.textContent = order.paymentMethod;
+      payVal.textContent = paymentDescription(order.paymentMethod);
       payCol.appendChild(payLbl);
       payCol.appendChild(payVal);
 
@@ -338,8 +237,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === modal) modal.classList.add('hidden');
   });
 
-  loadDemoBtn.addEventListener('click', loadSimulatedSampleOrders);
-  emptyLoadDemoBtn.addEventListener('click', loadSimulatedSampleOrders);
 
   renderOrders();
 });

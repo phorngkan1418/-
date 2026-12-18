@@ -947,6 +947,10 @@ button {
   gap: 1rem;
 }
 
+.payment-options.single-payment {
+  grid-template-columns: 1fr;
+}
+
 .payment-card {
   position: relative;
   cursor: pointer;
